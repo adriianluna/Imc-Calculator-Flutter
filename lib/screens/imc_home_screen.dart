@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:imc_calculator/components/calculator_button.dart';
 import 'package:imc_calculator/components/gender_selector.dart';
 import 'package:imc_calculator/components/heigh_selector.dart';
 import 'package:imc_calculator/components/number_selector.dart';
@@ -59,6 +60,7 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
             ],
           ),
         ),
+        Calculator(),
       ],
     );
   }
