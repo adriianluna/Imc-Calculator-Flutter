@@ -44,6 +44,7 @@ class _NumberSelectorState extends State<NumberSelector> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 FloatingActionButton(
+                  heroTag: "${widget.title}_decrement",
                   onPressed: () {
                     widget.onDecrement();
                   },
@@ -53,6 +54,7 @@ class _NumberSelectorState extends State<NumberSelector> {
                 ),
                 SizedBox(width: 16),
                 FloatingActionButton(
+                  heroTag: "${widget.title}_increment",
                   onPressed: () {
                     widget.onIncrement();
                   },

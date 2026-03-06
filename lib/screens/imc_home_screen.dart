@@ -12,14 +12,31 @@ class ImcHomeScreen extends StatefulWidget {
 }
 
 class _ImcHomeScreenState extends State<ImcHomeScreen> {
+  String? selectedGender;
+  double selectedHeight = 170;
   int selectedAge = 20;
   int selectedWeight = 80;
+
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        GenderSelector(),
-        HeightSelector(),
+        GenderSelector(
+          selectedGender: selectedGender,
+          onGenderChanged: (gender) {
+            setState(() {
+              selectedGender = gender;
+            });
+          },
+        ),
+        HeightSelector(
+          height: selectedHeight,
+          onHeightChanged: (newHeight) {
+            setState(() {
+              selectedHeight = newHeight;
+            });
+          },
+        ),
         Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
@@ -60,7 +77,12 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
             ],
           ),
         ),
-        Calculator(),
+        Calculator(
+          selectedGender: selectedGender,
+          selectedHeight: selectedHeight,
+          selectedWeight: selectedWeight,
+          selectedAge: selectedAge,
+        ),
       ],
     );
   }

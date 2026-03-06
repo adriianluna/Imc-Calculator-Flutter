@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:imc_calculator/core/app_color.dart';
 import 'package:imc_calculator/core/text_styles.dart';
 
-class HeightSelector extends StatefulWidget {
-  const HeightSelector({super.key});
+class HeightSelector extends StatelessWidget {
+  final double height;
+  final Function(double) onHeightChanged;
 
-  @override
-  State<HeightSelector> createState() => _HeightSelectorState();
-}
-
-class _HeightSelectorState extends State<HeightSelector> {
-  double height = 170; //altura inicial
+  const HeightSelector({
+    super.key,
+    required this.height,
+    required this.onHeightChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -37,9 +37,7 @@ class _HeightSelectorState extends State<HeightSelector> {
               Slider(
                 value: height,
                 onChanged: (newHeight) {
-                  setState(() {
-                    height = newHeight;
-                  });
+                  onHeightChanged(newHeight);
                 },
                 min: 150,
                 max: 220,

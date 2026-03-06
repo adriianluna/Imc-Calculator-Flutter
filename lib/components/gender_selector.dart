@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:imc_calculator/core/app_color.dart';
 import 'package:imc_calculator/core/text_styles.dart';
 
-class GenderSelector extends StatefulWidget {
-  const GenderSelector({super.key});
+class GenderSelector extends StatelessWidget {
+  final String? selectedGender;
+  final Function(String) onGenderChanged;
 
-  @override
-  State<GenderSelector> createState() => _GenderSelectorState();
-}
-
-class _GenderSelectorState extends State<GenderSelector> {
-  String? selectedGender;
+  const GenderSelector({
+    super.key,
+    required this.selectedGender,
+    required this.onGenderChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,9 +20,7 @@ class _GenderSelectorState extends State<GenderSelector> {
         Expanded(
           child: GestureDetector(
             onTap: () {
-              setState(() {
-                selectedGender = "Hombre";
-              });
+              onGenderChanged("Hombre");
             },
             child: Padding(
               padding: const EdgeInsets.only(
@@ -56,9 +54,7 @@ class _GenderSelectorState extends State<GenderSelector> {
         Expanded(
           child: GestureDetector(
             onTap: () {
-              setState(() {
-                selectedGender = "Mujer";
-              });
+              onGenderChanged("Mujer");
             },
             child: Padding(
               padding: const EdgeInsets.only(
